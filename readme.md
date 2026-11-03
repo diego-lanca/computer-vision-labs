@@ -1,99 +1,51 @@
 # Deep Learning Studies
 
-This repository contains a collection of experiments and academic studies in **Deep Learning**, developed during my Computer Engineering degree.
+A collection of hands-on experiments in neural networks, computer vision, and generative models, developed during my Computer Engineering degree. The projects include implementations from scratch and experiments with established deep-learning architectures.
 
-The goal of this project is to explore both the **fundamentals of neural networks** and more advanced architectures used in **Computer Vision** and **Generative Models**.
+## Projects
 
----
+| Project | Description | Results / resources |
+| --- | --- | --- |
+| [CNN - CIFAR-10](cnn/) | PyTorch convolutional neural network for 10-class image classification, with a training/validation split, final test evaluation, checkpoint saving, and single-image inference. | **75.57% test accuracy** · [Hugging Face model](https://huggingface.co/diego-lanca/cifar10-simple-cnn) |
+| [XOR backpropagation in C](fundamentals/xor-backpropag-c/) | Small neural network implemented from scratch to learn XOR with backpropagation. | C |
+| [YOLO tracking](yolo/) | Video object tracking experiment using YOLOv8 and ByteTrack. | Python, OpenCV |
+| [VAE-GAN](vae-gan/) | Educational experiment with a hybrid variational autoencoder and GAN architecture. | PyTorch |
 
-## Repository Contents
+## CIFAR-10 CNN
 
-This repository is organized into different study areas:
+The model uses three convolutional blocks and a fully connected classifier. It trains on 45,000 CIFAR-10 images, uses 5,000 images for validation, and evaluates the selected checkpoint once on the official 10,000-image test split. The published checkpoint reached **75.57% test accuracy**.
 
-| Area | Description |
-|------|-------------|
-| Fundamentals | Basic neural network concepts implemented from scratch |
-| CNN | Convolutional Neural Networks for image classification |
-| YOLO | Real-time object detection |
-| VAE-GAN | Hybrid generative model combining variational autoencoders and GANs |
+### Train
 
----
+From the repository root:
 
-## Project Structure
-
-```
-deep-learning-experiments/
-│
-├── fundamentals/
-│   └── xor-backprop-c/
-│       ├── main.c
-│       └── README.md
-│ 
-├── cnn/
-│ ├── notebook.ipynb
-│ └── README.md
-│
-├── yolo/
-│ ├── notebook.ipynb
-│ └── README.md
-│
-├── vae-gan/
-│ ├── notebook.ipynb
-│ └── README.md
-│
-├── results/
-└── README.md
+```bash
+cd cnn
+pip install torch torchvision numpy matplotlib seaborn scikit-learn pillow
+python main.py
 ```
 
-Each folder contains a specific implementation and experiments related to the corresponding model.
+Training downloads CIFAR-10 if needed and saves the checkpoint and evaluation plots under `cnn/artifacts/`.
 
----
+### Inference
 
-## Implemented Studies
-| Project                  | Description                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| XOR Backpropagation in C | A simple neural network implemented from scratch in C to learn the XOR problem using backpropagation |
-| CNN                      | Image classification using convolutional neural networks                                             |
-| YOLO                     | Object detection experiment                                                                          |
-| VAE-GAN                  | Generative model experiment                                                                          |
+After training, pass an image path:
 
+```bash
+python inference.py path/to/image.png
+```
 
----
-## Technologies Used
+The model was trained on CIFAR-10's small 32x32 images. Its predictions may be unreliable on unrelated images.
 
-- Python
-- C
-- PyTorch / TensorFlow
-- OpenCV
-- NumPy
-- Matplotlib
+## Technologies
 
----
-
-## Key Learnings
-
-Through these studies, I explored important concepts such as:
-
-- Neural network fundamentals
-- Forward propagation
-- Backpropagation
-- Activation functions
-- Weight updates with momentum
-- Convolutional feature extraction
-- Object detection pipelines
-- Generative modeling
-- Dataset preprocessing
-
----
+Python, PyTorch, torchvision, C, OpenCV, YOLOv8, ByteTrack, NumPy, Matplotlib, and scikit-learn.
 
 ## Purpose
 
-The main objective of this repository is **educational**.  
-These experiments were created to deepen my understanding of neural network architectures and how they behave during training and inference.
-
----
+These projects help me study neural-network architectures, model training and evaluation, and practical computer-vision workflows.
 
 ## Author
 
 **Diego Lança de Oliveira**  
-Computer Engineering Student  
+Computer Engineering student
